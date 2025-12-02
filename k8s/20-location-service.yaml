@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: location-service
+  namespace: geofrete
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: location-service
+  template:
+    metadata:
+      labels:
+        app: location-service
+    spec:
+      containers:
+        - name: location-service
+          image: geofrete/location-service:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: WAREHOUSE_LAT
+              value: "-15.7942"
+            - name: WAREHOUSE_LON
+              value: "-47.8822"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: location-service
+  namespace: geofrete
+spec:
+  selector:
+    app: location-service
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080

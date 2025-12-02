@@ -1,0 +1,6 @@
+server:
+  port: 8081
+
+warehouse:
+  lat: ${WAREHOUSE_LAT:-15.7942}
+  lon: ${WAREHOUSE_LON:-47.8822}

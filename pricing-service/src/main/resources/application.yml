@@ -1,0 +1,8 @@
+server:
+  port: 8082
+
+pricing:
+  base-fee: ${BASE_FEE:9.90}
+  per-km: ${PER_KM:1.20}
+  per-kg: ${PER_KG:0.80}
+  min-total: ${MIN_TOTAL:19.90}
